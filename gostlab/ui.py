@@ -1,4 +1,4 @@
-"""Две панели и прокручиваемые журналы. Только стандартная библиотека."""
+"""Две панели и прокручиваемые журналы (curses)."""
 import curses
 import locale
 import queue
@@ -115,7 +115,7 @@ class Application:
         lines = self.sys_profile.summary_lines(self.parameters[0], self.parameters[1])
         height, width = self.screen.getmaxyx()
         bw = min(width - 4, 104)
-        bh = 11
+        bh = min(height - 2, len(lines) + 6)
         dialog = curses.newwin(bh, bw, (height - bh) // 2, (width - bw) // 2)
         dialog.keypad(True)
         dialog.box()

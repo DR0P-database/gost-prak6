@@ -1,0 +1,19 @@
+version = 1
+revision = 5
+requires-python = ">=3.10"
+
+[[package]]
+name = "gost-prak6"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "pygost" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pygost", git = "https://github.com/ZvonokComGroup/pygost.git?rev=b06da69337882fb6adabdfa5d7513e2ce4ab7058" }]
+
+[[package]]
+name = "pygost"
+version = "5.12"
+source = { git = "https://github.com/ZvonokComGroup/pygost.git?rev=b06da69337882fb6adabdfa5d7513e2ce4ab7058#b06da69337882fb6adabdfa5d7513e2ce4ab7058" }

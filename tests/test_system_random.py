@@ -17,6 +17,8 @@ class SystemRandomTests(unittest.TestCase):
         lines = profile.summary_lines(512, 256)
         self.assertTrue(any(f'{profile.cpu_bits} бит' in line for line in lines))
         self.assertTrue(any('ГОСТ Р 34.11-94' in line for line in lines))
+        self.assertFalse(any('(а)' in line for line in lines))
+        self.assertTrue(any('машинных слов' in line or 'машинное слово' in line for line in lines))
 
     def test_binary_measurement_packing(self):
         packed = system_random._pack_measurements([1, 2, 3])

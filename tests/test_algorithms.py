@@ -10,7 +10,8 @@ from gostlab.attacks import (
     attack_receiver_tampering,
     attack_sender_repudiation,
 )
-from gostlab.gost_hash import gost3411_94, gost3411_94_hex
+from pygost import gost341194
+from gostlab.gost_hash import SBOX, gost3411_94, gost3411_94_hex
 from gostlab.number_theory import (
     analyze_carmichael,
     carmichael_demo,
@@ -49,6 +50,13 @@ class GostHashTests(unittest.TestCase):
             digest_bytes = gost3411_94(data)
             self.assertEqual(len(digest_bytes), 32)
             self.assertEqual(gost3411_94_hex(data), expected)
+
+    def test_matches_pygost_backend(self):
+        sample = 'Проверка pygost ГОСТ Р 34.11-94'.encode('utf-8')
+        expected = gost341194.new(sample, sbox=SBOX)
+        self.assertEqual(gost3411_94(sample), expected.digest())
+        self.assertEqual(gost3411_94_hex(sample), expected.hexdigest())
+        self.assertEqual(gost3411_94(bytearray(sample)), expected.digest())
 
 
 class ArithmeticTests(unittest.TestCase):

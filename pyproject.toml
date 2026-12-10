@@ -1,0 +1,9 @@
+[project]
+name = "gost-prak6"
+version = "0.1.0"
+description = "Цифровая подпись ГОСТ Р 34.10-94 + ГОСТ Р 34.11-94"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pygost @ git+https://github.com/ZvonokComGroup/pygost.git@b06da69337882fb6adabdfa5d7513e2ce4ab7058",
+]
